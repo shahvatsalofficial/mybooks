@@ -1,6 +1,6 @@
 # Vatsal Shah (ShahVatsal.com) — Official Companion Code Repository
 
-Companion code, exam cheat sheets, and errata for **32 technical books** by **Vatsal Shah** ([ShahVatsal.com/ebooks](https://shahvatsal.com/ebooks) • [Interactive Catalog](https://shahvatsalofficial.github.io/mybooks/)).
+Companion code, exam cheat sheets, and errata for **33 technical books** by **Vatsal Shah** ([ShahVatsal.com/ebooks](https://shahvatsal.com/ebooks) • [Interactive Catalog](https://shahvatsalofficial.github.io/mybooks/)).
 
 | Book Title | Code Files | Landing Page | Official Website |
 | :--- | :---: | :--- | :--- |
@@ -18,6 +18,7 @@ Companion code, exam cheat sheets, and errata for **32 technical books** by **Va
 | [Claude AI Mastery — Volume 2](./Claude-AI-Mastery-Volume-2/README.md) | 69 files | [Landing Page](https://shahvatsalofficial.github.io/mybooks/books/Claude-AI-Mastery-Volume-2.html) | [ShahVatsal.com](https://shahvatsal.com/ebooks) |
 | [Claude AI Mastery — Volume 3](./Claude-AI-Mastery-Volume-3/README.md) | 37 files | [Landing Page](https://shahvatsalofficial.github.io/mybooks/books/Claude-AI-Mastery-Volume-3.html) | [ShahVatsal.com](https://shahvatsal.com/ebooks) |
 | [Claude Certified Architect Foundations Study Guide](./Claude-Certified-Architect-Foundations-Study-Guide/README.md) | 25 files | [Landing Page](https://shahvatsalofficial.github.io/mybooks/books/Claude-Certified-Architect-Foundations-Study-Guide.html) | [ShahVatsal.com](https://shahvatsal.com/ebooks) |
+| [Claude Certified Architect Practice Exams](./Claude-Certified-Architect-Practice-Exams/README.md) | 42 files | [Landing Page](https://shahvatsalofficial.github.io/mybooks/books/Claude-Certified-Architect-Practice-Exams.html) | [ShahVatsal.com](https://shahvatsal.com/ebooks) |
 | [Claude Code Mastery — Volume 1](./Claude-Code-Mastery-Volume-1/README.md) | 84 files | [Landing Page](https://shahvatsalofficial.github.io/mybooks/books/Claude-Code-Mastery-Volume-1.html) | [ShahVatsal.com](https://shahvatsal.com/ebooks) |
 | [Claude Code Mastery — Volume 2](./Claude-Code-Mastery-Volume-2/README.md) | 106 files | [Landing Page](https://shahvatsalofficial.github.io/mybooks/books/Claude-Code-Mastery-Volume-2.html) | [ShahVatsal.com](https://shahvatsal.com/ebooks) |
 | [Claude Code Mastery — Volume 3](./Claude-Code-Mastery-Volume-3/README.md) | 73 files | [Landing Page](https://shahvatsalofficial.github.io/mybooks/books/Claude-Code-Mastery-Volume-3.html) | [ShahVatsal.com](https://shahvatsal.com/ebooks) |
