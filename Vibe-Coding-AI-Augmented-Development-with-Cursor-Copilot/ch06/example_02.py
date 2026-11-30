@@ -1,9 +1,14 @@
-import ast
-SOURCE = "# record_task('ignored')\ndef run():\n    record_task('API', 1500)\n    record_task(title='UI', cents=2200, legacy_flag=True)\n"
-class CallAuditor(ast.NodeVisitor):
-    def visit_Call(self, node: ast.Call) -> None:
-        if isinstance(node.func, ast.Name) and node.func.id == "record_task":
-            kws = [k.arg for k in node.keywords]
-            print(f"line {node.lineno}: args={len(node.args)} kwargs={kws}")
-        self.generic_visit(node)
-CallAuditor().visit(ast.parse(SOURCE))
+def legacy_prorate(cents: int, days: int) -> int: return (cents * days + 15) // 30
+def v2_prorate(cents: int, days: int) -> int: return round(cents * (days / 30))
+
+def prorate_shim(cents: int, days: int) -> int:
+    expected = legacy_prorate(cents, days)
+    try:
+        actual = v2_prorate(cents, days)
+        if actual != expected:
+            print(f"MISMATCH({cents},{days}): legacy={expected} v2={actual}")
+    except Exception as exc:
+        print(f"ERROR({cents},{days}): {exc}")
+    return expected
+
+print("result:", prorate_shim(1001, 15))

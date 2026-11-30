@@ -1,12 +1,14 @@
-# Before (vulnerable AI-generated fallback):
-def is_duplicate_unsafe(store, event_id: str) -> bool:
-    try: return store.exists(event_id)
-    except Exception: return False
-
-# After (fail-closed explicit propagation):
-class IdempotencyStoreError(RuntimeError): pass
-
-def is_duplicate_safe(store, event_id: str) -> bool:
-    try: return store.exists(event_id)
-    except TimeoutError as exc:
-        raise IdempotencyStoreError(f"Lookup timed out: {event_id}") from exc
+# recipe_04_diff_scope_guard.py
+def check_diff_scope(
+    changed_files: dict[str, int], allowed_files: set[str], max_lines: int = 120
+) -> list[str]:
+    violations: list[str] = []
+    for path, delta in changed_files.items():
+        if path not in allowed_files:
+            violations.append(f"Out-of-scope edit: {path}")
+        if delta < 0:
+            violations.append(f"Negative line delta ({delta}) in {path}")
+    total_delta = sum(abs(d) for d in changed_files.values())
+    if total_delta > max_lines:
+        violations.append(f"Diff budget exceeded: {total_delta} > {max_lines}")
+    return violations

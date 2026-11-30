@@ -1,13 +1,15 @@
-# remediated_retry.py
-import random
-import time
+# recipe_7_4_reward_hack_guard.py
+import ast
 
-def retry_with_jitter(fn, max_attempts: int = 2, base_delay: float = 0.2):
-    for attempt in range(max_attempts):
-        try:
-            return fn()
-        except TimeoutError:
-            if attempt == max_attempts - 1:
-                raise
-            jitter = random.uniform(0.0, 0.1)
-            time.sleep(base_delay * (2 ** attempt) + jitter)
+def count_assertions(source: str) -> int:
+    tree = ast.parse(source)
+    total = 0
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Assert):
+            total += 1
+        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
+            if node.func.attr.startswith("assert"):
+                total += 1
+    return total
+
+print(count_assertions("def test_ok():\n    assert 1 == 1\n    assert 2 > 1\n"))

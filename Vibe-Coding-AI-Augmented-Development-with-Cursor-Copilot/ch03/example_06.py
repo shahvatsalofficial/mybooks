@@ -1,10 +1,15 @@
-def test_fim_prefers_matching_tab() -> None:
-    prefix = "def get_invoice(db: Session, tenant_id: str):\n    return "
-    suffix = "\n"
-    tabs = {
-        "README.md": "Install dependencies with pip install fastapi.",
-        "repo.py": "def fetch(db: Session, tenant_id: str): return db.query(tenant_id)",
-    }
-    packed = pack_fim_context(prefix, suffix, tabs, budget=600)
-    assert packed.startswith("# ref: repo.py")
-    assert "<PRE>" in packed and "<SUF>" in packed and "<MID>" in packed
+import shlex
+
+BANNED_BINS = {"rm", "mkfs", "dd", "shutdown", "reboot"}
+DANGEROUS_TOKENS = {"|", "&&", ";", "`", "$(", ">", ">>"}
+
+def validate_cli_command(cmd: str) -> tuple[bool, str]:
+    if any(tok in cmd for tok in DANGEROUS_TOKENS):
+        return False, "Blocked shell chaining or redirection operator"
+    try:
+        parts = shlex.split(cmd)
+    except ValueError as exc:
+        return False, f"Unbalanced quotes: {exc}"
+    if not parts or parts[0] in BANNED_BINS:
+        return False, f"Blocked or empty binary: {parts[:1]}"
+    return True, "Safe for argument-list execution"

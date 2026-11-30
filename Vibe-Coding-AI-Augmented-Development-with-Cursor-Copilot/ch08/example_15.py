@@ -1,15 +1,15 @@
-# solution_build_ch08.py
-import ast
-from vibeguard_gate.ast_security_scan import SecurityFinding
+# recipe_8_5_ast_blocker.py
+import pathlib, sys
+from vibeguard_gate.ast_security_scan import scan_source_security
 
-def check_dynamic_imports(source: str) -> list[SecurityFinding]:
-    tree = ast.parse(source)
-    hits: list[SecurityFinding] = []
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name):
-            if node.func.id == "__import__":
-                hits.append(SecurityFinding("SEC005", node.lineno, "Dynamic __import__"))
-        elif isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
-            if node.func.attr == "import_module":
-                hits.append(SecurityFinding("SEC005", node.lineno, "Dynamic import_module"))
-    return hits
+def check_files(paths: list[str]) -> int:
+    failed = 0
+    for path in paths:
+        src = pathlib.Path(path).read_text(encoding="utf-8")
+        for hit in scan_source_security(src):
+            print(f"{path}:{hit.line_no}:{hit.rule_id} {hit.detail}")
+            failed = 1
+    return failed
+
+if __name__ == "__main__":
+    raise SystemExit(check_files(sys.argv[1:]))

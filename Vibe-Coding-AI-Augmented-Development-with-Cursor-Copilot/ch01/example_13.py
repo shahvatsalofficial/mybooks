@@ -1,15 +1,6 @@
-# exercise_build_length_guard.py
-import ast
+# verify_recipe_04.py
+from recipe_04_diff_scope_guard import check_diff_scope
 
-def check_function_lengths(source: str, max_lines: int = 15) -> list[str]:
-    tree = ast.parse(source)
-    alerts: list[str] = []
-    for node in ast.walk(tree):
-        if isinstance(node, ast.FunctionDef) and not node.name.startswith("_"):
-            span = (node.end_lineno or node.lineno) - node.lineno + 1
-            if span > max_lines:
-                alerts.append(f"L{node.lineno}: {node.name} is {span} lines (max {max_lines})")
-    return alerts
-
-sample = "def big_fn():\n" + "    x = 1\n" * 16 + "    return x\n"
-print(check_function_lengths(sample, max_lines=15))
+patch = {"billing/client.py": 42, "billing/legacy.py": -18, "tests/test_client.py": 75}
+allowed = {"billing/client.py", "tests/test_client.py"}
+print("Scope violations:", check_diff_scope(patch, allowed, max_lines=120))

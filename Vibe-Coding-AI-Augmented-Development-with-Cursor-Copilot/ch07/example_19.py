@@ -1,12 +1,11 @@
-# solution_stretch_ch07.py
-from vibeguard_debug.traceback_normalizer import normalize_traceback
-from vibeguard_debug.log_correlator import correlate_by_trace_id, render_correlation_packet
+# recipe_7_5_verify.py
+from vibeguard_debug.log_correlator import LogEvent
+from recipe_7_5_log_anomaly_scorer import score_trace_anomalies
 
-def triage_bundle(
-    raw_tb: str, log_lines: list[str], trace_id: str, project_root: str
-) -> str:
-    norm = normalize_traceback(raw_tb, project_root)
-    events = correlate_by_trace_id(log_lines, trace_id)
-    frames_summary = ", ".join(f"{f.func_name}:{f.line_no}" for f in norm.app_frames)
-    exc_summary = f"{norm.exc_type}: {norm.exc_message} [{frames_summary}]"
-    return render_correlation_packet(trace_id, events, exc_summary)
+sample = [
+    LogEvent("2026-05-01T10:00:00Z", "INFO", "tr-9", "db_query", {"duration_ms": 1420}),
+    LogEvent("2026-05-01T10:00:01Z", "INFO", "tr-9", "cache_hit", {"duration_ms": 4}),
+    LogEvent("2026-05-01T10:00:02Z", "ERROR", "tr-9", "timeout", {"duration_ms": 2001}),
+]
+for pts, ev in score_trace_anomalies(sample):
+    print(f"score={pts} level={ev.level} msg={ev.message}")

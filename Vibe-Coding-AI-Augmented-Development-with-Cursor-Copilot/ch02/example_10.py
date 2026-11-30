@@ -1,13 +1,14 @@
-# exercise_build_contradictions.py
-def detect_rule_contradictions(rules: dict[str, str]) -> list[str]:
-    pairs = [("never use eval", "use eval"), ("always raise", "return none")]
-    lowered = {name: body.lower() for name, body in rules.items()}
-    conflicts: list[str] = []
-    for pos, neg in pairs:
-        pos_hits = [n for n, txt in lowered.items() if pos in txt]
-        neg_hits = [n for n, txt in lowered.items() if neg in txt and pos not in txt]
-        if pos_hits and neg_hits:
-            conflicts.append(f"Conflict '{pos}' ({pos_hits}) vs '{neg}' ({neg_hits})")
-    return conflicts
+# recipe_05_composer_guard.py
+def check_composer_patch(
+    line_deltas: dict[str, tuple[int, int]], protected_prefixes: tuple[str, ...]
+) -> list[str]:
+    alerts: list[str] = []
+    for path, (old_lines, new_lines) in line_deltas.items():
+        if path.startswith(protected_prefixes):
+            alerts.append(f"Protected path modified: {path}")
+        if old_lines > 0 and (old_lines - new_lines) / old_lines > 0.40:
+            alerts.append(f"Suspicious truncation in {path}: {old_lines}->{new_lines} lines")
+    return alerts
 
-print(detect_rule_contradictions({"a.mdc": "Always raise on error.", "b.mdc": "Return None on miss."}))
+patch = {"src/auth/deps.py": (180, 95), "tests/contracts/test_auth.py": (40, 42)}
+print("Composer alerts:", check_composer_patch(patch, ("tests/contracts/",)))

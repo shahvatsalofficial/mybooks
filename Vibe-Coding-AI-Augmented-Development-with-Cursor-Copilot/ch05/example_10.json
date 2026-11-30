@@ -1,0 +1,9 @@
+{
+  "required": ["job_id", "format", "row_count", "total_cents"],
+  "properties": {
+    "job_id": { "type": "string" },
+    "format": { "type": "string", "enum": ["csv", "json"] },
+    "row_count": { "type": "integer" },
+    "total_cents": { "type": "integer" }
+  }
+}

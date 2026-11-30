@@ -12,4 +12,4 @@ def test_prompt_compiler_contract() -> None:
         compile_prompt(bad)
         assert False, "Expected ValueError"
     except ValueError:
-        pass
+        print("Empty verification rejected as expected")

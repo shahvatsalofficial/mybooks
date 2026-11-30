@@ -1,13 +1,14 @@
-import ast
+import re
 
-BANNED_ATTRS = {("yaml", "load"), ("os", "system")}
+TAGS = ("context", "specification", "constraints", "verification")
 
-def check_banned_attributes(code: str) -> list[str]:
-    tree = ast.parse(code)
-    hits: list[str] = []
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute):
-            owner = node.func.value
-            if isinstance(owner, ast.Name) and (owner.id, node.func.attr) in BANNED_ATTRS:
-                hits.append(f"Banned attribute call: {owner.id}.{node.func.attr}()")
-    return hits
+def parse_compiled_spec(xml_text: str) -> PromptSpec:
+    found: dict[str, str] = {}
+    last_pos = -1
+    for tag in TAGS:
+        match = re.search(rf"<{tag}>\s*(.*?)\s*</{tag}>", xml_text, re.DOTALL)
+        if not match or not match.group(1).strip() or match.start() <= last_pos:
+            raise ValueError(f"Missing, empty, or out-of-order <{tag}>")
+        last_pos = match.start()
+        found[tag] = match.group(1).strip()
+    return PromptSpec(**found)

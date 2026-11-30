@@ -1,14 +1,15 @@
 import ast
 
-SOURCE = "record_task('A', 10)\nledger.record_task('B', 20)\n"
+RULES = {"contracts": {"services", "api"}, "models": {"api"}}
+FILES = {"contracts": "from services import calc\n", "models": "import api.routes\n"}
 
-class CallAuditor(ast.NodeVisitor):
-    def visit_Call(self, node: ast.Call) -> None:
-        name = node.func.id if isinstance(node.func, ast.Name) else (
-            node.func.attr if isinstance(node.func, ast.Attribute) else None
-        )
-        if name == "record_task":
-            print(f"line {node.lineno}: matched {type(node.func).__name__}")
-        self.generic_visit(node)
-
-CallAuditor().visit(ast.parse(SOURCE))
+for mod, src in FILES.items():
+    banned = RULES.get(mod, set())
+    for node in ast.walk(ast.parse(src)):
+        target = None
+        if isinstance(node, ast.ImportFrom) and node.module:
+            target = node.module.split(".")[0]
+        elif isinstance(node, ast.Import):
+            target = node.names[0].name.split(".")[0]
+        if target in banned:
+            print(f"VIOLATION: {mod} -> {target} (line {node.lineno})")

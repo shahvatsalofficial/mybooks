@@ -7,3 +7,4 @@ def check_no_placeholders(text: str) -> list[str]:
 sample = "## Stack\nPython 3.12\n## Constraints\nPin versions.\n## Verification\nRun pytest."
 assert check_no_placeholders(sample) == []
 assert check_no_placeholders("## Stack\nTBD") == ["Unresolved marker found: TBD"]
+print("Placeholder check passed:", check_no_placeholders(sample))

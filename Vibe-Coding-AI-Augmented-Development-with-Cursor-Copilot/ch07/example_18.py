@@ -1,10 +1,15 @@
-# solution_build_ch07.py
+# recipe_7_5_log_anomaly_scorer.py
 from vibeguard_debug.log_correlator import LogEvent
 
-def filter_error_windows(events: list[LogEvent], window: int = 3) -> list[LogEvent]:
-    keep_indices: set[int] = set()
-    for idx, ev in enumerate(events):
-        if ev.level.upper() == "ERROR":
-            start = max(0, idx - window)
-            keep_indices.update(range(start, idx + 1))
-    return [events[i] for i in sorted(keep_indices)]
+def score_trace_anomalies(
+    events: list[LogEvent], latency_ms_limit: float = 500.0
+) -> list[tuple[int, LogEvent]]:
+    scored: list[tuple[int, LogEvent]] = []
+    for ev in events:
+        score = 3 if ev.level.upper() in {"ERROR", "CRITICAL"} else 0
+        lat = ev.payload.get("duration_ms", 0)
+        if isinstance(lat, (int, float)) and lat > latency_ms_limit:
+            score += 2
+        if score > 0:
+            scored.append((score, ev))
+    return sorted(scored, key=lambda item: item[0], reverse=True)
