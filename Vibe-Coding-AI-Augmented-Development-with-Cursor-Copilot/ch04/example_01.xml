@@ -1,0 +1,9 @@
+<context>
+Runtime: Python 3.12, FastAPI 0.115, Pydantic v2.
+Existing types: WebhookEvent(id: UUID, payload: bytes, signature: str)
+</context>
+<specification>
+Implement verify_signature(payload: bytes, header_sig: str, secret: bytes) -> bool.
+Compute HMAC-SHA256 hex digest of payload; return True only on exact match.
+Raise ValueError if secret is empty or header_sig lacks "sha256=" prefix.
+</specification>
