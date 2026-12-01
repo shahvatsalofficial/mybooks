@@ -1,0 +1,15 @@
+openapi: 3.1.0
+info:
+  title: VibeFlow Billing API
+  version: 1.4.0
+paths:
+  /v1/billing/subscription:
+    get:
+      operationId: getSubscription
+      responses:
+        "200":
+          description: Active tenant subscription state
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Subscription"

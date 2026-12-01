@@ -1,0 +1,5 @@
+db = sqlite3.connect(":memory:")
+db.execute("CREATE TABLE events (id INT PRIMARY KEY, org_id INT, kind TEXT)")
+print(assert_uses_index(db, "SELECT id FROM events WHERE org_id = ?", (7,)))
+db.execute("CREATE INDEX idx_events_org ON events (org_id)")
+print(assert_uses_index(db, "SELECT id FROM events WHERE org_id = ?", (7,)))

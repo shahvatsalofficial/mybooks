@@ -1,0 +1,10 @@
+event: OrderConfirmed.v1
+producer: orders
+consumers:
+  - billing
+required_fields:
+  - event_id
+  - order_id
+  - customer_id
+  - total_cents
+  - currency

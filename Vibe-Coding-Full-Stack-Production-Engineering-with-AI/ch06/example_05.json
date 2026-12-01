@@ -1,0 +1,15 @@
+{
+  "consumer": "vibeflow-web",
+  "provider": "billing-api",
+  "interactions": [
+    {
+      "description": "fetch active pro subscription",
+      "providerState": "tenant_42_has_pro_plan",
+      "request": { "method": "GET", "path": "/v1/billing/subscription" },
+      "response": {
+        "status": 200,
+        "body_types": { "plan": "str", "seats": "int", "active": "bool" }
+      }
+    }
+  ]
+}

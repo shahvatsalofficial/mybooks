@@ -1,6 +1,6 @@
 # Vatsal Shah (ShahVatsal.com) — Official Companion Code Repository
 
-Companion code, exam cheat sheets, and errata for **34 technical books** by **Vatsal Shah** ([ShahVatsal.com/ebooks](https://shahvatsal.com/ebooks) • [Interactive Catalog](https://shahvatsalofficial.github.io/mybooks/)).
+Companion code, exam cheat sheets, and errata for **35 technical books** by **Vatsal Shah** ([ShahVatsal.com/ebooks](https://shahvatsal.com/ebooks) • [Interactive Catalog](https://shahvatsalofficial.github.io/mybooks/)).
 
 | Book Title | Code Files | Landing Page | Official Website |
 | :--- | :---: | :--- | :--- |
@@ -38,3 +38,4 @@ Companion code, exam cheat sheets, and errata for **34 technical books** by **Va
 | [The Agentic Frontier (Vol 2 — Agentic Architecture)](./The-Agentic-Frontier-Vol-2-Agentic-Architecture/README.md) | 48 files | [Landing Page](https://shahvatsalofficial.github.io/mybooks/books/The-Agentic-Frontier-Vol-2-Agentic-Architecture.html) | [ShahVatsal.com](https://shahvatsal.com/ebooks) |
 | [The Agentic Frontier (Vol 3 — The Domain Playbook)](./The-Agentic-Frontier-Vol-3-The-Domain-Playbook/README.md) | 19 files | [Landing Page](https://shahvatsalofficial.github.io/mybooks/books/The-Agentic-Frontier-Vol-3-The-Domain-Playbook.html) | [ShahVatsal.com](https://shahvatsal.com/ebooks) |
 | [Vibe Coding: AI-Augmented Development with Cursor & Copilot](./Vibe-Coding-AI-Augmented-Development-with-Cursor-Copilot/README.md) | 136 files | [Landing Page](https://shahvatsalofficial.github.io/mybooks/books/Vibe-Coding-AI-Augmented-Development-with-Cursor-Copilot.html) | [ShahVatsal.com](https://shahvatsal.com/ebooks) |
+| [Vibe Coding: Full-Stack Production Engineering with AI](./Vibe-Coding-Full-Stack-Production-Engineering-with-AI/README.md) | 100 files | [Landing Page](https://shahvatsalofficial.github.io/mybooks/books/Vibe-Coding-Full-Stack-Production-Engineering-with-AI.html) | [ShahVatsal.com](https://shahvatsal.com/ebooks) |

@@ -1,0 +1,12 @@
+{
+  "services": {
+    "gateway": {"depends_on": ["orders", "billing"], "async_outbox": false},
+    "orders": {"depends_on": ["billing"], "async_outbox": true},
+    "billing": {"depends_on": ["orders"], "async_outbox": true},
+    "notifications": {"depends_on": [], "async_outbox": true}
+  },
+  "paths": {
+    "/v1/orders": {"post": {"parameters": []}},
+    "/v1/charges": {"post": {"parameters": [{"name": "Idempotency-Key", "in": "header"}]}}
+  }
+}
