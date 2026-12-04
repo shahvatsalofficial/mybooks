@@ -1,0 +1,8 @@
+groups:
+  - name: slo_recording_rules
+    interval: 30s
+    rules:
+      - record: slo:http_error_ratio:5m
+        expr: >
+          sum by (service) (rate(http_requests_total{status_class="5xx"}[5m]))
+          / sum by (service) (rate(http_requests_total[5m]))

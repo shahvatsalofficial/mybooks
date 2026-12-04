@@ -1,0 +1,9 @@
+ast_lint:
+  stage: lint
+  needs: []
+  script: ["python -m compileall src/"]
+
+unit_tests:
+  stage: test
+  needs: []
+  script: ["pytest -q tests/unit"]

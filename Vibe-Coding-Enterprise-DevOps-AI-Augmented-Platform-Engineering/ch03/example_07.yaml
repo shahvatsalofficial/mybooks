@@ -1,0 +1,11 @@
+stages: [lint, test, deploy]
+
+default:
+  image: python:3.12-slim
+  cache:
+    key:
+      files:
+        - requirements.lock
+    paths:
+      - .venv/
+    policy: pull

@@ -1,0 +1,9 @@
+experiment: checkout-latency-fault
+target_service: checkout-api
+fault:
+  type: network_delay
+  delay_ms: 200
+guardrails:
+  max_blast_radius_pct: 5.0
+  max_error_rate_pct: 1.5
+  max_p99_ms: 800

@@ -1,0 +1,9 @@
+deploy_prod:
+  stage: deploy
+  needs: [ast_lint, unit_tests]
+  id_tokens:
+    CLOUD_ID_TOKEN:
+      aud: "https://gitlab.example.com"
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+  script: ["echo Deploying via OIDC token"]

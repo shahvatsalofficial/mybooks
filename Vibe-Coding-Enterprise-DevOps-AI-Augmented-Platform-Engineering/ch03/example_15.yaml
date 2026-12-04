@@ -1,0 +1,5 @@
+# Prompt constraints passed to AI assistant:
+# 1. Root permissions: {} (deny-all default)
+# 2. Pin all uses: to 40-char commit SHAs
+# 3. Replace AWS_SECRET_ACCESS_KEY with OIDC id-token: write
+# 4. Gate deploy_prod on environment: production and needs: [build]

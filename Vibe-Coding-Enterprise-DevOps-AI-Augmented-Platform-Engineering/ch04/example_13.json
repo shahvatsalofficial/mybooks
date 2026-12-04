@@ -1,0 +1,14 @@
+{
+  "uid": "checkout-red-slo-v1",
+  "title": "Checkout Service RED & SLO Burn Rate",
+  "schemaVersion": 39,
+  "templating": {
+    "list": [
+      {
+        "name": "DS_PROMETHEUS",
+        "type": "datasource",
+        "query": "prometheus"
+      }
+    ]
+  }
+}

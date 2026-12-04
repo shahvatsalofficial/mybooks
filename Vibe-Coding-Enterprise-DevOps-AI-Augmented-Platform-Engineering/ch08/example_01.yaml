@@ -1,0 +1,13 @@
+tiers:
+  regulated:
+    require_zdr: true
+    allowed_regions: ["eu-central-1", "vpc-internal"]
+    vpc_only: true
+  confidential:
+    require_zdr: true
+    allowed_regions: ["eu-central-1", "us-east-1"]
+    vpc_only: false
+  internal:
+    require_zdr: true
+    allowed_regions: ["eu-central-1", "us-east-1", "us-west-2"]
+    vpc_only: false

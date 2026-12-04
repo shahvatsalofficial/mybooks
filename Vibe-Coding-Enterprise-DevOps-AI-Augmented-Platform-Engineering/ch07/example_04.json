@@ -1,0 +1,15 @@
+{
+  "globalDependencies": ["tsconfig.base.json", ".env.ci"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "inputs": ["src/**", "package.json", "tsconfig.json"],
+      "outputs": ["dist/**", "!.next/cache/**"],
+      "env": ["NODE_ENV", "PUBLIC_API_URL"]
+    },
+    "test": {
+      "dependsOn": ["build"],
+      "inputs": ["src/**", "tests/**"]
+    }
+  }
+}

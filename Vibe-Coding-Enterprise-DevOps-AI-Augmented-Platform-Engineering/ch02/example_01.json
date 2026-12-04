@@ -1,0 +1,31 @@
+{
+  "namespace": "payments-prod",
+  "resources": [
+    {
+      "kind": "Deployment",
+      "metadata": {"name": "payments-api", "namespace": "payments-prod"},
+      "spec": {
+        "template": {
+          "spec": {
+            "securityContext": {"runAsNonRoot": true, "seccompProfile": {"type": "RuntimeDefault"}},
+            "containers": [
+              {
+                "name": "api",
+                "image": "ghcr.io/org/payments:1.4.2",
+                "securityContext": {
+                  "allowPrivilegeEscalation": false,
+                  "readOnlyRootFilesystem": true,
+                  "capabilities": {"drop": ["ALL"]}
+                },
+                "resources": {
+                  "requests": {"cpu": "250m", "memory": "256Mi"},
+                  "limits": {"cpu": "500m", "memory": "512Mi"}
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

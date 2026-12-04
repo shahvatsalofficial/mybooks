@@ -1,0 +1,9 @@
+replicaCount: 1
+image:
+  repository: ghcr.io/org/billing-api
+  tag: v2.4.0
+resources:
+  requests: {cpu: "100m", memory: "128Mi"}
+  limits: {cpu: "250m", memory: "256Mi"}
+pdb:
+  enabled: false
