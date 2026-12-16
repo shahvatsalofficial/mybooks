@@ -1,0 +1,7 @@
+- name: Verify Read-Only Container Boot
+        run: |
+          docker run -d --name smoke_gw --read-only --tmpfs /tmp:rw,noexec,nosuid,size=64m \
+            -p 18000:8000 ghcr.io/pulseledger/gateway:${{ github.sha }}
+          sleep 3
+          curl -fsS http://127.0.0.1:18000/health/live
+          docker rm -f smoke_gw

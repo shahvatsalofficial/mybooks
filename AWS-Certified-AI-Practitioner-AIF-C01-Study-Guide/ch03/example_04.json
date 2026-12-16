@@ -1,0 +1,14 @@
+{
+  "Name": "finsight-log-pii-masking",
+  "Version": "2021-06-01",
+  "Statement": [
+    {
+      "Sid": "AuditAndMaskPII",
+      "DataIdentifier": [
+        "arn:aws:dataprotection::aws:data-identifier/Ssn-US",
+        "arn:aws:dataprotection::aws:data-identifier/EmailAddress"
+      ],
+      "Operation": { "Deidentify": { "MaskConfig": {} } }
+    }
+  ]
+}

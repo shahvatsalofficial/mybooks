@@ -1,0 +1,17 @@
+"/tickets/{ticket_id}": {
+  "get": {
+    "operationId": "getTriageTicket",
+    "summary": "Fetch ticket status by ID",
+    "parameters": [
+      {
+        "name": "ticket_id",
+        "in": "path",
+        "required": true,
+        "schema": { "type": "string" }
+      }
+    ],
+    "responses": {
+      "200": { "description": "Ticket details returned" }
+    }
+  }
+}

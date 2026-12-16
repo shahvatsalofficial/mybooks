@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pulseledger-db-ro": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-postgres", "${POSTGRES_READONLY_URL}"]
+    }
+  }
+}

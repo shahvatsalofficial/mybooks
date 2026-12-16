@@ -1,0 +1,7 @@
+# deploy/charts/pulseledger-gateway/Chart.yaml
+apiVersion: v2
+name: pulseledger-gateway
+description: PulseLedger API Gateway & GraphQL Service
+type: application
+version: 1.4.0
+appVersion: "2026.12.0"

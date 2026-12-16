@@ -1,0 +1,27 @@
+# deploy/charts/pulseledger-gateway/templates/analysis-template.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: pulseledger-slo-gate
+spec:
+  metrics:
+    - name: http-5xx-error-rate
+      interval: 30s
+      failureLimit: 2
+      successCondition: result[0] <= 0.005
+      provider:
+        prometheus:
+          address: http://prometheus-operated.monitoring.svc:9090
+          query: |
+            sum(rate(http_server_duration_milliseconds_count{http_status_code=~"5..",service_name="pulseledger-gateway"}[2m]))
+            /
+            clamp_min(sum(rate(http_server_duration_milliseconds_count{service_name="pulseledger-gateway"}[2m])), 1)
+    - name: http-p99-latency-ms
+      interval: 30s
+      failureLimit: 2
+      successCondition: result[0] <= 250
+      provider:
+        prometheus:
+          address: http://prometheus-operated.monitoring.svc:9090
+          query: |
+            histogram_quantile(0.99, sum(rate(http_server_duration_milliseconds_bucket{service_name="pulseledger-gateway"}[2m])) by (le))

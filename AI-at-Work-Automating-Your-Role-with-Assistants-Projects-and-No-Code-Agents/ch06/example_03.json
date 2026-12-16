@@ -1,0 +1,6 @@
+{
+  "period": "2026-11-02 to 2026-11-08",
+  "revenue": { "mrr_usd": 148500, "wow_delta_pct": "+3.2%" },
+  "support": { "open_tickets": 412, "sla_pct": 95.8, "sev1_count": 1 },
+  "projects": { "on_track": 7, "at_risk": 2, "blocked": 0 }
+}

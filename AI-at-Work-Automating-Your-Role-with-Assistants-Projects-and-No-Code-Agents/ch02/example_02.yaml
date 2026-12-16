@@ -1,0 +1,4 @@
+side_panel_prompt:
+  context: Current open Google Doc (Monday_Ops_Standup_2026)
+  query: "Check @Gmail for subject:(Incident OR Outage) from the last 5 days."
+  task: "Draft a 3-bullet summary matching the tone and formatting of Section 2 in this Doc."

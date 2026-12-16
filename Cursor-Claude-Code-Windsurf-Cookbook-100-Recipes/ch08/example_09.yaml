@@ -1,0 +1,10 @@
+# deploy/charts/pulseledger-gateway/templates/pdb.yaml
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "pulseledger.fullname" . }}-pdb
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: pulseledger-gateway

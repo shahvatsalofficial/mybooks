@@ -1,0 +1,17 @@
+owner:
+  name: "Maya Patel"
+  role: "VP of Operations"
+  timezone: "Asia/Kolkata (IST)"
+  working_hours: "09:30-18:30 IST"
+stakeholders:
+  - name: "Arjun Rao"
+    role: "CFO"
+    preference: "Numbers-first, max 3 bullets, include INR and USD variance"
+  - name: "Elena Vance"
+    role: "Head of Engineering"
+    preference: "Link ticket IDs, separate P0 blockers from backlog"
+communication_rules:
+  - Use active voice and direct subject lines.
+  - Never use filler openings like "I hope this email finds you well."
+  - Default all dates to ISO format (YYYY-MM-DD).
+  - Flag any commitment over $5,000 or 10 engineering hours as [REQUIRES_APPROVAL].

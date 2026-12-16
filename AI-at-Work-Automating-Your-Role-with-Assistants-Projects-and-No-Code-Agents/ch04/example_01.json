@@ -1,0 +1,42 @@
+{
+  "name": "OpsDesk Batch Triage",
+  "nodes": [
+    {
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "opsdesk-batch",
+        "responseMode": "onReceived"
+      }
+    },
+    {
+      "name": "Split Out Tickets",
+      "type": "n8n-nodes-base.splitOut",
+      "parameters": {
+        "fieldToSplitOut": "body.tickets"
+      }
+    },
+    {
+      "name": "Switch Severity",
+      "type": "n8n-nodes-base.switch",
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.severity }}",
+                    "rightValue": "Sev-1",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

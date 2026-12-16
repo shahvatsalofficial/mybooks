@@ -1,0 +1,7 @@
+{
+  "request_id": "REQ-4092",
+  "requester_email": "dana.lee@partnercorp.com",
+  "channel": "Partner Portal",
+  "subject": "API rate limit hit during batch sync",
+  "body": "Our nightly inventory sync failed with HTTP 429 at 01:15 UTC. 1,400 SKUs are out of sync."
+}

@@ -1,0 +1,38 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "OpsDesk Triage Webhook",
+    "version": "1.0.0"
+  },
+  "servers": [
+    { "url": "https://hooks.opsdesk.example.com/v1" }
+  ],
+  "paths": {
+    "/tickets": {
+      "post": {
+        "operationId": "logTriageTicket",
+        "summary": "Create a triaged operations ticket",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["title", "severity", "owner"],
+                "properties": {
+                  "title": { "type": "string" },
+                  "severity": { "type": "string", "enum": ["Sev-1", "Sev-2", "Sev-3"] },
+                  "owner": { "type": "string" },
+                  "sla_hours": { "type": "integer" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Ticket logged" }
+        }
+      }
+    }
+  }
+}

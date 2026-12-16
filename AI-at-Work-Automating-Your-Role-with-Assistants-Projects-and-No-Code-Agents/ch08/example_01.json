@@ -1,0 +1,12 @@
+{
+  "execution_id": "exec_99412",
+  "timestamp_utc": "2026-11-15T09:42:11Z",
+  "workflow_name": "OpsDesk_Vendor_SLA_Notice",
+  "risk_tier": "Tier-2",
+  "model": "gpt-4o-mini",
+  "prompt_tokens": 640,
+  "completion_tokens": 185,
+  "hitl_decision": "approved",
+  "approver_channel": "#ops-approvals",
+  "status": "completed"
+}

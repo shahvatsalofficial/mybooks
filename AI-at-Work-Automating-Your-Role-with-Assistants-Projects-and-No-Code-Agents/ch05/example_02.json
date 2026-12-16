@@ -1,0 +1,8 @@
+{
+  "system": "Extract durable operational facts from the text. Ignore greetings and small talk. Output a JSON array of objects with keys: category, summary, entities, ttl_days.",
+  "rules": [
+    "Set ttl_days to 14 for temporary blockers or sprint tasks.",
+    "Set ttl_days to 90 for project milestones.",
+    "Only extract explicit commitments, decisions, or stated preferences."
+  ]
+}

@@ -1,0 +1,9 @@
+---
+description: Strict TypeScript migration persona (invoke with @02-ts-migrator)
+alwaysApply: false
+---
+# Strict TypeScript Migrator
+- Replace every `any` with `unknown` narrowed by a `zod` schema or type predicate.
+- Convert boolean flag pairs (`isLoading`, `isError`) into discriminated unions (`status: "idle" | "loading" | "error" | "ready"`).
+- Forbidden escape hatches: `@ts-ignore`, `@ts-expect-error`, `as any`, `as unknown as`.
+- Verify every migrated file passes `pnpm --filter @pulseledger/web typecheck`.

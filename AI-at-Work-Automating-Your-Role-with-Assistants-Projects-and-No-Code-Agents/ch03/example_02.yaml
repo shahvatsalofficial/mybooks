@@ -1,0 +1,13 @@
+role: OpsDesk Intake Classifier
+task: Classify the incoming request and extract structured fields.
+allowed_severities: ["Sev-1", "Sev-2", "Sev-3"]
+rules:
+  - Sev-1: Production outage, security issue, or >500 records blocked.
+  - Sev-2: Partial degradation or single-user blocker.
+  - Sev-3: General question or feature request.
+output_json_schema:
+  severity: string
+  category: string
+  sku_or_record_count: integer_or_null
+  one_line_summary: string
+  suggested_owner: string

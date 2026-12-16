@@ -1,0 +1,8 @@
+zap_name: OpsDesk Invoice Intake
+steps:
+  1_trigger: Gmail - New Email Matching Search ("has:attachment subject:Invoice")
+  2_filter: From Email does not contain "@mycompany.com"
+  3_ai_extract:
+    model: gpt-4o-mini (json_object)
+    fields: [vendor_name, invoice_number, amount_usd, due_date]
+  4_action: Google Sheets - Create Spreadsheet Row (AP_Tracking)

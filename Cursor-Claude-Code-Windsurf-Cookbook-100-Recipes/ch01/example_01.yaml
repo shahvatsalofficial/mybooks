@@ -1,0 +1,11 @@
+---
+description: Next.js 15 App Router and Server Action invariants for PulseLedger
+globs: ["apps/web/src/app/**/*.ts", "apps/web/src/app/**/*.tsx"]
+alwaysApply: false
+---
+# App Router Invariants
+- Default to React Server Components; add `"use client"` only for browser APIs or hooks.
+- Validate every Server Action input with `zod.safeParse()` before touching Prisma.
+- Never import `next/router`; use `next/navigation` exclusively.
+- Return typed `{ ok: true, data } | { ok: false, error }` envelopes instead of throwing raw errors.
+- Export `runtime = 'nodejs'` on Route Handlers that import `node:crypto`.

@@ -1,0 +1,12 @@
+{
+  "Rules": [
+    {
+      "ID": "ArchiveRawToGlacierIR",
+      "Filter": { "Prefix": "raw/" },
+      "Status": "Enabled",
+      "Transitions": [
+        { "Days": 90, "StorageClass": "GLACIER_IR" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pricewatch-cli"
+version = "0.1.0"
+description = "Everyday product price tracker with CSV, SQLite, and webhook alerts"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Your Name", email = "you@example.com" }]
+dependencies = [
+    "httpx>=0.27.0,<1.0",
+    "beautifulsoup4>=4.12.0,<5.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "build>=1.2.0",
+    "twine>=5.0.0",
+]
+
+[project.scripts]
+pricewatch = "pricewatch.cli:main"

@@ -1,0 +1,7 @@
+smoke_check:
+  url: "https://yourbrand.com/api/health"
+  expected_status: 200
+  max_latency_ms: 800
+  on_failure:
+    action: "instant_rollback_to_previous_immutable_deployment"
+    notify: "#ops-alerts"

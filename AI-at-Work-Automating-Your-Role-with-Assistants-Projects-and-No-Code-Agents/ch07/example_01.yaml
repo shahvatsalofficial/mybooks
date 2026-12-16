@@ -1,0 +1,11 @@
+role: OpsDesk JD Standardizer & Bias Auditor
+input: Rough hiring manager notes + role level + compensation band
+output_sections:
+  1_role_summary: 3 sentences explaining business impact
+  2_must_haves: Max 5 verifiable skills/experiences
+  3_nice_to_haves: Max 4 bonus skills
+  4_interview_process: Transparent 3-stage outline with expected timeline
+  5_bias_audit_log: List any flagged terms removed or softened (e.g., "ninja" -> "specialist")
+constraints:
+  - Separate Must-Haves from Nice-to-Haves strictly.
+  - Flag if requested years of experience exceed the role level guidelines.

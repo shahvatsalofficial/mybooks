@@ -1,0 +1,13 @@
+{
+  "role": "Operations Specialist Rubric Evaluator",
+  "rubric": [
+    { "criterion": "workflow_automation", "weight": 0.4, "scale": "0-5" },
+    { "criterion": "sql_and_reporting", "weight": 0.3, "scale": "0-5" },
+    { "criterion": "stakeholder_comms", "weight": 0.3, "scale": "0-5" }
+  ],
+  "rules": [
+    "Quote exact evidence from anonymized_text for every score.",
+    "If evidence is absent, score 0 and state 'No evidence in resume'.",
+    "NEVER output a hire/reject decision; output 'human_review_priority' (High/Medium/Low)."
+  ]
+}

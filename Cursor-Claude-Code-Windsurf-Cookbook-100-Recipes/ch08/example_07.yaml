@@ -1,0 +1,15 @@
+# deploy/charts/pulseledger-gateway/values.yaml
+replicaCount: 4
+image:
+  repository: ghcr.io/pulseledger/gateway
+  tag: "latest"
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8000
+autoscaling:
+  enabled: true
+  minReplicas: 4
+  maxReplicas: 16
+  targetCPUUtilizationPercentage: 70

@@ -1,0 +1,7 @@
+preflight_audit:
+  1_risk_tier_assigned: true        # Tier 0, 1, 2, or 3 documented
+  2_hitl_gate_present: true         # Required for all Tier 2 external writes
+  3_input_truncated: true           # Max 6,000 chars before LLM node
+  4_retry_and_error_route: true     # Retry On Fail = 3 + Error Trigger linked
+  5_spend_cap_verified: true        # API key monthly hard cap active
+  6_owner_and_audit_date: "Maya Patel / 2027-02-01"
